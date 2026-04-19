@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Abdullah Arshad Khan | AI Engineer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Geist+Mono:wght@300;400;500&family=Cabinet+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04040a;
+  --surface:#080812;
+  --surface2:#0c0c1a;
+  --surface3:#101020;
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(160,140,255,0.12);
+  --text:#5a5a78;
+  --text-b:#ddddf0;
+  --text-dim:#2e2e45;
+  --a:#9d7fff;
+  --a2:#7b5fe0;
+  --b:#3de8ff;
+  --c:#ff6b9d;
+  --gold:#c9a96e;
+  --glow:rgba(157,127,255,0.15);
+  --font-d:'Cormorant Garamond',serif;
+  --font-m:'Geist Mono',monospace;
+  --font-b:'Cabinet Grotesk',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);font-size:16px;line-height:1.7;overflow-x:hidden;cursor:none}
+
+/* ── Cursor ── */
+#cur{position:fixed;width:6px;height:6px;background:var(--b);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .1s,height .1s}
+#cur-r{position:fixed;width:28px;height:28px;border:1px solid rgba(157,127,255,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .22s,height .22s,border-color .22s,transform .22s}
+.hover-big #cur-r{width:52px;height:52px;border-color:var(--b);transform:translate(-50%,-50%) rotate(45deg)}
+
+/* ── Noise overlay ── */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:.6}
+
+/* ── BG canvas ── */
+#bg-c{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ── Progress bar ── */
+#activity-bar{position:fixed;top:0;left:0;height:1px;z-index:200;background:linear-gradient(to right,var(--a2),var(--a),var(--b));width:0%;transition:width .08s}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:28px 0;transition:background .5s,padding .4s,border-color .5s;border-bottom:1px solid transparent}
+nav.sc{background:rgba(4,4,10,.92);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);padding:16px 0;border-bottom-color:var(--border)}
+.nav-i{max-width:1160px;margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font-d);font-weight:600;font-size:20px;color:var(--text-b);text-decoration:none;letter-spacing:.02em;font-style:italic}
+.nav-logo em{font-style:normal;color:var(--a);margin-left:1px}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-family:var(--font-m);font-size:10px;color:var(--text);text-decoration:none;letter-spacing:.14em;text-transform:uppercase;position:relative;transition:color .3s;padding-bottom:2px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:linear-gradient(to right,var(--a),var(--b));transition:width .4s cubic-bezier(.76,0,.24,1)}
+.nav-links a:hover{color:var(--text-b)}
+.nav-links a:hover::after{width:100%}
+.nav-avail{display:flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:9px;color:var(--b);letter-spacing:.12em;text-transform:uppercase}
+.nav-avail-dot{width:6px;height:6px;border-radius:50%;background:var(--b);animation:pulse-dot 2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1160px;margin:0 auto;padding:0 48px;position:relative;z-index:2}
+section{padding:130px 0}
+.sec-label{font-family:var(--font-m);font-size:10px;color:var(--a);letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:12px;opacity:.8}
+.sec-label::before{content:'';width:32px;height:1px;background:var(--a);opacity:.4}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:100px;position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-m);font-size:10px;color:var(--b);letter-spacing:.18em;text-transform:uppercase;margin-bottom:28px;opacity:0;animation:fadeUp .9s .2s forwards}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--b);opacity:.6}
+.hero-name-wrap{margin-bottom:20px;opacity:0;animation:fadeUp .9s .38s forwards}
+.hero-name{font-family:var(--font-d);font-size:clamp(58px,6.5vw,96px);font-weight:300;color:var(--text-b);line-height:.95;letter-spacing:-.02em}
+.hero-name strong{font-weight:600;font-style:italic;color:var(--a)}
+.hero-sub{font-family:var(--font-m);font-size:12px;color:var(--text-dim);letter-spacing:.1em;margin-bottom:28px;opacity:0;animation:fadeUp .9s .52s forwards;display:flex;align-items:center;gap:10px}
+.hero-sub::before{content:'//';color:var(--a);opacity:.6}
+.hero-p{font-family:var(--font-b);font-size:15px;color:var(--text);line-height:1.9;max-width:440px;margin-bottom:44px;opacity:0;animation:fadeUp .9s .66s forwards;font-weight:400}
+.hero-p span{color:var(--text-b)}
+.hero-ctas{display:flex;gap:14px;opacity:0;animation:fadeUp .9s .82s forwards}
+.btn-p{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;background:transparent;border:1px solid var(--a);color:var(--text-b);font-family:var(--font-m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:1px;transition:background .3s,box-shadow .3s,transform .2s;position:relative;overflow:hidden}
+.btn-p::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(157,127,255,.15),rgba(61,232,255,.08));opacity:0;transition:opacity .3s}
+.btn-p:hover::before{opacity:1}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(157,127,255,.25)}
+.btn-o{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border:1px solid var(--border2);color:var(--text);font-family:var(--font-m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:1px;transition:border-color .3s,color .3s,transform .2s}
+.btn-o:hover{border-color:rgba(157,127,255,.4);color:var(--text-b);transform:translateY(-2px)}
+
+/* ── BRAIN CANVAS AREA ── */
+.brain-wrap{position:relative;height:520px;opacity:0;animation:fadeIn 1.4s .4s forwards;cursor:crosshair}
+#brain-canvas{width:100%;height:100%;display:block}
+.brain-label{position:absolute;bottom:18px;right:0;font-family:var(--font-m);font-size:9px;color:var(--text-dim);letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.brain-label::before{content:'';width:16px;height:1px;background:var(--text-dim)}
+.brain-region-tooltip{
+  position:absolute;
+  background:rgba(8,8,18,.9);
+  border:1px solid var(--border2);
+  border-radius:4px;
+  padding:10px 14px;
+  font-family:var(--font-m);
+  font-size:10px;
+  color:var(--text-b);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .25s;
+  white-space:nowrap;
+  z-index:10;
+  backdrop-filter:blur(12px);
+}
+.brain-region-tooltip .reg-name{color:var(--b);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;font-size:9px}
+.brain-region-tooltip .reg-func{color:var(--text);font-size:10px}
+.brain-pulse-ring{position:absolute;border-radius:50%;pointer-events:none;border:1px solid var(--b);animation:brain-ring 2s ease-out forwards}
+@keyframes brain-ring{0%{transform:scale(0);opacity:.8}100%{transform:scale(3);opacity:0}}
+
+/* ── TICKER ── */
+.ticker-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface);padding:14px 0;position:relative;z-index:2}
+.ticker{display:flex;animation:ticker-move 28s linear infinite;white-space:nowrap}
+.ticker:hover{animation-play-state:paused}
+.ticker-item{padding:0 52px;font-family:var(--font-m);font-size:10px;color:var(--text-dim);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:14px;flex-shrink:0;transition:color .3s}
+.ticker-item:hover{color:var(--a)}
+.ticker-item em{font-style:normal;color:var(--a);font-size:8px}
+@keyframes ticker-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin:0 0 70px;border-radius:2px;overflow:hidden}
+.stat-item{background:var(--surface);padding:40px 32px;text-align:left;transition:background .4s}
+.stat-item:hover{background:var(--surface2)}
+.stat-n{font-family:var(--font-d);font-size:52px;font-weight:300;color:var(--text-b);letter-spacing:-2px;line-height:.95;margin-bottom:10px;font-style:italic}
+.stat-n em{font-style:normal;color:var(--a);font-family:var(--font-d)}
+.stat-l{font-family:var(--font-m);font-size:9px;color:var(--text-dim);letter-spacing:.14em;text-transform:uppercase}
+
+/* ── ABOUT ── */
+#about{background:linear-gradient(180deg,transparent,rgba(157,127,255,.018),transparent)}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:90px;align-items:start}
+.about-text{font-size:15px;line-height:1.95;font-weight:400}
+.about-text p{color:var(--text)}
+.about-text p+p{margin-top:20px}
+.about-text p span{color:var(--text-b)}
+.about-quote{font-family:var(--font-d);font-size:22px;font-weight:300;font-style:italic;color:var(--text-b);line-height:1.5;border-left:1px solid var(--a);padding-left:20px;margin-top:32px;opacity:.8}
+.skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sk{padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:1px;font-family:var(--font-m);font-size:10px;color:var(--text);letter-spacing:.05em;transition:all .35s;position:relative;overflow:hidden;display:flex;align-items:center;gap:8px}
+.sk::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--a),var(--b));transform:scaleY(0);transition:transform .4s cubic-bezier(.76,0,.24,1)}
+.sk .sk-dot{width:4px;height:4px;border-radius:50%;background:var(--text-dim);transition:background .35s;flex-shrink:0}
+.sk:hover{border-color:rgba(157,127,255,.25);color:var(--text-b);background:rgba(157,127,255,.04);transform:translateX(4px)}
+.sk:hover::before{transform:scaleY(1)}
+.sk:hover .sk-dot{background:var(--b)}
+
+/* ── EXPERIENCE ── */
+.exp-row{display:grid;grid-template-columns:200px 1fr;gap:48px;padding:48px 0;border-top:1px solid var(--border);position:relative;transition:background .3s}
+.exp-row:first-of-type{border-top:none}
+.exp-row::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:linear-gradient(to right,var(--a),transparent);transition:width 1s cubic-bezier(.76,0,.24,1)}
+.exp-row:hover::after{width:100%}
+.exp-period{font-family:var(--font-m);font-size:10px;color:var(--text-dim);letter-spacing:.09em;margin-bottom:8px}
+.exp-co{font-family:var(--font-d);font-size:13px;font-weight:400;color:var(--b);letter-spacing:.04em;font-style:italic}
+.exp-role{font-family:var(--font-b);font-size:22px;font-weight:700;color:var(--text-b);margin-bottom:16px;letter-spacing:-.3px}
+.exp-desc{font-size:14px;line-height:1.9;color:var(--text)}
+.exp-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.exp-tag{padding:4px 11px;border:1px solid var(--border);border-radius:999px;font-family:var(--font-m);font-size:9px;color:var(--text-dim);letter-spacing:.05em;transition:border-color .3s,color .3s}
+.exp-tag:hover{border-color:var(--a);color:var(--a)}
+
+/* ── PROJECTS ── */
+#projects{background:radial-gradient(ellipse 60% 30% at 50% 50%,rgba(61,232,255,.02) 0%,transparent 70%)}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border-radius:2px;overflow:hidden}
+.proj-card{background:var(--surface);padding:44px;position:relative;overflow:hidden;transition:background .4s;cursor:pointer}
+.proj-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(157,127,255,.08) 0%,transparent 55%);opacity:0;transition:opacity .4s;pointer-events:none}
+.proj-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--a),transparent);transform:scaleX(0);transition:transform .5s cubic-bezier(.76,0,.24,1);transform-origin:left}
+.proj-card:hover{background:var(--surface2)}
+.proj-card:hover::before{opacity:1}
+.proj-card:hover::after{transform:scaleX(1)}
+.proj-num{font-family:var(--font-m);font-size:9px;color:var(--text-dim);letter-spacing:.14em;margin-bottom:20px;text-transform:uppercase}
+.proj-name{font-family:var(--font-d);font-size:30px;font-weight:400;color:var(--text-b);letter-spacing:-.3px;margin-bottom:12px;transition:color .3s;line-height:1.1;font-style:italic}
+.proj-card:hover .proj-name{color:var(--b)}
+.proj-desc{font-size:13px;line-height:1.85;color:var(--text);margin-bottom:26px}
+.proj-tech{display:flex;flex-wrap:wrap;gap:6px}
+.tech-t{padding:3px 9px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:1px;font-family:var(--font-m);font-size:9px;color:var(--a);letter-spacing:.06em;transition:background .3s,border-color .3s}
+.proj-card:hover .tech-t{border-color:rgba(157,127,255,.2)}
+.proj-arrow{position:absolute;top:44px;right:44px;font-size:16px;color:var(--text-dim);transition:transform .35s cubic-bezier(.34,1.56,.64,1),color .3s;font-family:var(--font-m)}
+.proj-card:hover .proj-arrow{transform:translate(5px,-5px);color:var(--b)}
+
+/* ── BRAIN SECTION (full-width) ── */
+#brain-section{padding:80px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:linear-gradient(180deg,transparent,rgba(157,127,255,.015),transparent);position:relative;overflow:hidden}
+.brain-section-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.brain-info h3{font-family:var(--font-d);font-size:clamp(28px,3vw,44px);font-weight:300;font-style:italic;color:var(--text-b);margin-bottom:16px;line-height:1.1}
+.brain-info p{font-size:14px;color:var(--text);line-height:1.9;margin-bottom:20px}
+.brain-regions{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+.brain-region-item{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-radius:1px;cursor:pointer;transition:all .3s;font-family:var(--font-m);font-size:10px}
+.brain-region-item:hover{border-color:var(--border2);background:var(--surface2);color:var(--text-b)}
+.brain-region-item .bri-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;transition:box-shadow .3s}
+.brain-region-item:hover .bri-dot{box-shadow:0 0 10px currentColor}
+.brain-region-item .bri-label{color:var(--text-dim);text-transform:uppercase;letter-spacing:.1em}
+.brain-region-item:hover .bri-label{color:var(--text-b)}
+.brain-region-item .bri-skill{margin-left:auto;color:var(--a);font-size:9px}
+#brain-section-canvas{width:100%;height:460px;display:block}
+
+/* ── CONTACT ── */
+#contact{border-top:1px solid var(--border);background:linear-gradient(180deg,transparent,rgba(157,127,255,.02))}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.contact-head{font-family:var(--font-d);font-size:clamp(40px,4.5vw,64px);font-weight:300;color:var(--text-b);letter-spacing:-.02em;line-height:1;margin-bottom:20px;font-style:italic}
+.contact-head em{font-style:normal;color:var(--a)}
+.contact-sub{font-size:14px;color:var(--text);line-height:1.9;margin-bottom:40px}
+.clinks{display:flex;flex-direction:column;gap:12px}
+.clink{display:flex;align-items:center;gap:16px;padding:20px 24px;background:var(--surface);border:1px solid var(--border);border-radius:1px;text-decoration:none;transition:all .35s;position:relative;overflow:hidden}
+.clink::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--a),var(--b));transform:scaleY(0);transition:transform .4s cubic-bezier(.76,0,.24,1)}
+.clink:hover{border-color:rgba(157,127,255,.3);background:var(--surface2);transform:translateX(8px)}
+.clink:hover::before{transform:scaleY(1)}
+.clink-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(157,127,255,.08);border:1px solid var(--border2);border-radius:1px;font-size:14px;flex-shrink:0;font-family:var(--font-m)}
+.clink-lbl{font-family:var(--font-m);font-size:9px;color:var(--text-dim);letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.clink-val{font-size:13px;color:var(--text-b);font-weight:500}
+
+/* ── FOOTER ── */
+footer{position:relative;z-index:2;padding:40px 0;border-top:1px solid var(--border)}
+.foot-i{max-width:1160px;margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
+.foot-c{font-family:var(--font-m);font-size:9px;color:var(--text-dim);letter-spacing:.1em}
+.foot-c span{color:var(--a)}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease}
+.rv.vis{opacity:1;transform:translateY(0)}
+
+/* ── ROBOT / ARIA ── */
+#robot-wrap{position:fixed;bottom:36px;right:36px;z-index:9000;display:flex;flex-direction:column;align-items:flex-end;gap:14px;pointer-events:none}
+#robot-bubble{background:rgba(8,8,18,.95);border:1px solid rgba(157,127,255,.3);border-radius:12px 12px 2px 12px;padding:16px 20px;max-width:250px;font-size:13px;color:var(--text-b);line-height:1.65;pointer-events:none;opacity:0;transform:translateY(10px) scale(.94);transition:opacity .4s,transform .4s;box-shadow:0 8px 40px rgba(157,127,255,.1);position:relative;backdrop-filter:blur(20px)}
+#robot-bubble::after{content:'';position:absolute;bottom:-8px;right:18px;width:0;height:0;border-left:8px solid transparent;border-top:8px solid rgba(157,127,255,.3)}
+#robot-bubble.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+#robot-bubble .bub-label{font-family:var(--font-m);font-size:9px;color:var(--b);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+#robot-bubble .bub-label::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--b);animation:pulse-dot 2s infinite}
+#robot{width:68px;height:76px;cursor:pointer;pointer-events:all;position:relative;transition:transform .25s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 6px 20px rgba(157,127,255,.25));flex-shrink:0}
+#robot:hover{transform:scale(1.1) translateY(-3px)}
+#robot:active{transform:scale(.93)}
+@keyframes blink{0%,88%,100%{transform:scaleY(1)}94%{transform:scaleY(0.05)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes antenna-glow{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes ear-pulse{0%,100%{r:4}50%{r:5.5}}
+@keyframes scan{0%{transform:translateY(-12px);opacity:0}20%{opacity:.5}80%{opacity:.5}100%{transform:translateY(26px);opacity:0}}
+#robot-svg{animation:float 3.5s ease-in-out infinite}
+#robot-eye-l,#robot-eye-r{animation:blink 4.5s ease-in-out infinite}
+#antenna-dot{animation:antenna-glow 2.2s ease-in-out infinite}
+#scan-line{animation:scan 2.8s ease-in-out infinite}
+.ear{animation:ear-pulse 2s ease-in-out infinite alternate}
+
+/* ── Typed cursor ── */
+.typed-cursor{display:inline-block;width:2px;height:.85em;background:var(--a);margin-left:4px;vertical-align:middle;animation:blink-cursor .7s step-end infinite}
+@keyframes blink-cursor{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ── Split text ── */
+.split-text{position:relative;display:inline-block;cursor:default;font-family:var(--font-d);font-weight:300;letter-spacing:-.02em;line-height:1;color:var(--text-b);font-style:italic}
+.split-text .top-half{position:absolute;inset:0;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);clip-path:inset(0 0 55% 0);transition:clip-path .55s cubic-bezier(.76,0,.24,1),color .55s;pointer-events:none}
+.split-text .bot-half{position:absolute;inset:0;color:var(--text-b);clip-path:inset(45% 0 0 0);transition:clip-path .55s cubic-bezier(.76,0,.24,1),color .55s;pointer-events:none}
+.split-text:hover .top-half{clip-path:inset(0 0 0% 0);color:var(--a);-webkit-text-stroke:0px transparent}
+.split-text:hover .bot-half{clip-path:inset(100% 0 0 0);color:var(--b)}
+.split-text .base{visibility:hidden}
+
+/* ── KF ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--a2);border-radius:1px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hero-grid,.about-grid,.contact-grid,.brain-section-inner{grid-template-columns:1fr}
+  .brain-wrap{height:340px}
+  #brain-section-canvas{height:340px}
+  .proj-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .exp-row{grid-template-columns:1fr;gap:14px}
+  .wrap{padding:0 28px}
+  .nav-i{padding:0 28px}
+  .foot-i{padding:0 28px}
+  section{padding:90px 0}
+  #robot-wrap{bottom:24px;right:20px}
+}
+@media(max-width:580px){
+  .stats-row{grid-template-columns:1fr 1fr}
+  .skills-wrap{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .nav-avail{display:none}
+  .hero-name{font-size:clamp(44px,12vw,72px)}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+<div id="activity-bar"></div>
+<canvas id="bg-c"></canvas>
+
+<!-- ROBOT ARIA -->
+<div id="robot-wrap">
+  <div id="robot-bubble">
+    <div class="bub-label">ARIA — AI Assistant</div>
+    <span id="bubble-text">Hello! I'm ARIA. Click the brain — it's interactive 🧠</span>
+  </div>
+  <div id="robot" title="Chat with ARIA" onclick="robotClick()">
+    <svg id="robot-svg" viewBox="0 0 72 80" fill="none" xmlns="http://www.w3.org/2000/svg" width="72" height="80">
+      <line x1="36" y1="0" x2="36" y2="10" stroke="#9d7fff" stroke-width="1.5"/>
+      <circle id="antenna-dot" cx="36" cy="3" r="3" fill="#3de8ff"/>
+      <rect x="12" y="10" width="48" height="36" rx="10" fill="#080812" stroke="#9d7fff" stroke-width="1.2"/>
+      <clipPath id="head-clip"><rect x="12" y="10" width="48" height="36" rx="10"/></clipPath>
+      <rect id="scan-line" x="14" y="10" width="44" height="1.5" fill="#9d7fff" fill-opacity=".4" clip-path="url(#head-clip)"/>
+      <g id="robot-eye-l">
+        <rect x="18" y="21" width="14" height="10" rx="4" fill="#04040a" stroke="#3de8ff" stroke-width="1"/>
+        <circle cx="25" cy="26" r="3" fill="#3de8ff" fill-opacity=".9"/>
+        <circle cx="26.5" cy="24.5" r="1" fill="white" fill-opacity=".7"/>
+      </g>
+      <g id="robot-eye-r">
+        <rect x="40" y="21" width="14" height="10" rx="4" fill="#04040a" stroke="#3de8ff" stroke-width="1"/>
+        <circle cx="47" cy="26" r="3" fill="#3de8ff" fill-opacity=".9"/>
+        <circle cx="48.5" cy="24.5" r="1" fill="white" fill-opacity=".7"/>
+      </g>
+      <rect x="22" y="36" width="28" height="5" rx="2.5" fill="#04040a" stroke="#9d7fff" stroke-width=".8"/>
+      <rect id="mouth-bar" x="24" y="37.5" width="8" height="2" rx="1" fill="#9d7fff" fill-opacity=".7"/>
+      <circle class="ear" cx="12" cy="28" r="4" fill="#04040a" stroke="#9d7fff" stroke-width="1"/>
+      <circle class="ear" cx="60" cy="28" r="4" fill="#04040a" stroke="#9d7fff" stroke-width="1"/>
+      <rect x="18" y="48" width="36" height="26" rx="8" fill="#080812" stroke="#9d7fff" stroke-width="1.2"/>
+      <rect x="24" y="54" width="10" height="8" rx="2" fill="#04040a" stroke="#3de8ff" stroke-width=".7"/>
+      <circle cx="29" cy="58" r="2.5" fill="#3de8ff" fill-opacity=".6"/>
+      <rect x="38" y="54" width="10" height="8" rx="2" fill="#04040a" stroke="#ff6b9d" stroke-width=".7"/>
+      <circle cx="43" cy="57" r="1.5" fill="#ff6b9d" fill-opacity=".8"/>
+      <circle cx="43" cy="61" r="1" fill="#ff6b9d" fill-opacity=".4"/>
+      <rect x="22" y="74" width="10" height="5" rx="2" fill="#04040a" stroke="#9d7fff" stroke-width=".8"/>
+      <rect x="40" y="74" width="10" height="5" rx="2" fill="#04040a" stroke="#9d7fff" stroke-width=".8"/>
+    </svg>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-i">
+    <a class="nav-logo" href="#hero">Abdullah<em>.</em></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-avail"><span class="nav-avail-dot"></span>Available for roles</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">AI Engineer — Computer Vision — Generative AI</div>
+        <div class="hero-name-wrap">
+          <div class="hero-name">Abdullah<br><strong>Arshad Khan</strong></div>
+        </div>
+        <div class="hero-sub"><span id="typed-role">AI Engineer</span><span class="typed-cursor"></span></div>
+        <p class="hero-p">
+          Building <span>production-grade</span> AI systems at the intersection of
+          <span>Computer Vision</span>, <span>Generative AI</span>, and scalable ML pipelines.
+          Turning <span>cutting-edge research</span> into real-world applications.
+        </p>
+        <div class="hero-ctas">
+          <a href="#projects" class="btn-p">View Projects ↓</a>
+          <a href="#contact" class="btn-o">Get in Touch →</a>
+        </div>
+      </div>
+      <div class="brain-wrap" id="brain-hero-wrap">
+        <canvas id="brain-canvas"></canvas>
+        <div id="brain-tooltip" class="brain-region-tooltip">
+          <div class="reg-name" id="tooltip-name"></div>
+          <div class="reg-func" id="tooltip-func"></div>
+        </div>
+        <div class="brain-label">COGNITIVE_MAP.glsl</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker">
+    <span class="ticker-item"><em>◆</em> Computer Vision</span>
+    <span class="ticker-item"><em>◆</em> Generative AI</span>
+    <span class="ticker-item"><em>◆</em> GNN Architecture</span>
+    <span class="ticker-item"><em>◆</em> Stable Diffusion</span>
+    <span class="ticker-item"><em>◆</em> Agentic Workflows</span>
+    <span class="ticker-item"><em>◆</em> FastAPI + Docker</span>
+    <span class="ticker-item"><em>◆</em> PostgreSQL Pipelines</span>
+    <span class="ticker-item"><em>◆</em> TensorFlow Lite</span>
+    <span class="ticker-item"><em>◆</em> FLUX Models</span>
+    <span class="ticker-item"><em>◆</em> RAG Systems</span>
+    <span class="ticker-item"><em>◆</em> ControlNet</span>
+    <span class="ticker-item"><em>◆</em> Computer Vision</span>
+    <span class="ticker-item"><em>◆</em> Generative AI</span>
+    <span class="ticker-item"><em>◆</em> GNN Architecture</span>
+    <span class="ticker-item"><em>◆</em> Stable Diffusion</span>
+    <span class="ticker-item"><em>◆</em> Agentic Workflows</span>
+    <span class="ticker-item"><em>◆</em> FastAPI + Docker</span>
+    <span class="ticker-item"><em>◆</em> PostgreSQL Pipelines</span>
+    <span class="ticker-item"><em>◆</em> TensorFlow Lite</span>
+    <span class="ticker-item"><em>◆</em> FLUX Models</span>
+    <span class="ticker-item"><em>◆</em> RAG Systems</span>
+    <span class="ticker-item"><em>◆</em> ControlNet</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="wrap" style="position:relative;z-index:2">
+  <div class="stats-row rv" style="margin-top:90px">
+    <div class="stat-item">
+      <div class="stat-n"><span class="cnt" data-t="2">0</span><em>+</em></div>
+      <div class="stat-l">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n"><span class="cnt" data-t="4">0</span></div>
+      <div class="stat-l">Major Projects</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n"><span class="cnt" data-t="15">0</span><em>+</em></div>
+      <div class="stat-l">Technologies</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n"><span class="cnt" data-t="100">0</span><em>%</em></div>
+      <div class="stat-l">Production Deployed</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-label">01 — About</div>
+    <div class="split-text" style="font-size:clamp(32px,3.8vw,54px);margin-bottom:56px">
+      <span class="base">Engineering the future</span>
+      <span class="top-half">Engineering the future</span>
+      <span class="bot-half">Engineering the future</span>
+    </div>
+    <div class="about-grid rv">
+      <div class="about-text">
+        <p>I'm an <span>Advanced AI Engineer</span> with deep expertise in Computer Vision and Generative AI, currently building production AI platforms at <span>IMARAT Group of Companies</span>.</p>
+        <p>My work spans the full stack of modern AI — from designing <span>GNN-based floorplan generators</span> and diffusion-powered render pipelines, to building Dockerized microservices and PostgreSQL-backed data systems.</p>
+        <p>I have hands-on experience with <span>LLM APIs, RAG pipelines</span>, and MCP-inspired agentic architectures. Passionate about bridging cutting-edge research with scalable, real-world deployment.</p>
+        <p>BS Computer Science — COMSATS University Islamabad, 2019–2023.</p>
+        <div class="about-quote">"The most interesting problems live at the intersection of research and production."</div>
+      </div>
+      <div class="skills-wrap">
+        <div class="sk"><span class="sk-dot"></span>PyTorch / TensorFlow</div>
+        <div class="sk"><span class="sk-dot"></span>Computer Vision</div>
+        <div class="sk"><span class="sk-dot"></span>Stable Diffusion</div>
+        <div class="sk"><span class="sk-dot"></span>FLUX / ControlNet</div>
+        <div class="sk"><span class="sk-dot"></span>GNNs / CNNs</div>
+        <div class="sk"><span class="sk-dot"></span>FastAPI / Flask</div>
+        <div class="sk"><span class="sk-dot"></span>Docker / MLOps</div>
+        <div class="sk"><span class="sk-dot"></span>PostgreSQL</div>
+        <div class="sk"><span class="sk-dot"></span>LLM APIs / RAG</div>
+        <div class="sk"><span class="sk-dot"></span>SAM / YOLO</div>
+        <div class="sk"><span class="sk-dot"></span>React Native</div>
+        <div class="sk"><span class="sk-dot"></span>Agentic Workflows</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE BRAIN SECTION -->
+<section id="brain-section">
+  <div class="wrap">
+    <div class="sec-label">AI — Neural Architecture</div>
+    <div class="brain-section-inner rv">
+      <div class="brain-info">
+        <h3>How my mind maps to AI systems</h3>
+        <p>Each region of the brain below corresponds to a domain of expertise. Hover over nodes to explore — click to activate a region and watch neural pathways light up.</p>
+        <p>This interactive model mirrors how interconnected modern AI systems are: vision, language, memory, and reasoning are never truly isolated.</p>
+        <div class="brain-regions" id="brain-regions-list">
+          <div class="brain-region-item" data-region="0" onclick="activateBrainRegion(0)">
+            <span class="bri-dot" style="color:#3de8ff;background:#3de8ff"></span>
+            <span class="bri-label">Prefrontal — Reasoning</span>
+            <span class="bri-skill">LLM / RAG / Agents</span>
+          </div>
+          <div class="brain-region-item" data-region="1" onclick="activateBrainRegion(1)">
+            <span class="bri-dot" style="color:#9d7fff;background:#9d7fff"></span>
+            <span class="bri-label">Visual Cortex — Perception</span>
+            <span class="bri-skill">CV / YOLO / SAM</span>
+          </div>
+          <div class="brain-region-item" data-region="2" onclick="activateBrainRegion(2)">
+            <span class="bri-dot" style="color:#ff6b9d;background:#ff6b9d"></span>
+            <span class="bri-label">Motor — Generation</span>
+            <span class="bri-skill">FLUX / Diffusion / GAN</span>
+          </div>
+          <div class="brain-region-item" data-region="3" onclick="activateBrainRegion(3)">
+            <span class="bri-dot" style="color:#c9a96e;background:#c9a96e"></span>
+            <span class="bri-label">Hippocampus — Memory</span>
+            <span class="bri-skill">RAG / Vector DBs</span>
+          </div>
+          <div class="brain-region-item" data-region="4" onclick="activateBrainRegion(4)">
+            <span class="bri-dot" style="color:#7bff8f;background:#7bff8f"></span>
+            <span class="bri-label">Cerebellum — Pipelines</span>
+            <span class="bri-skill">Docker / FastAPI / MLOps</span>
+          </div>
+        </div>
+      </div>
+      <canvas id="brain-section-canvas"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-label">02 — Experience</div>
+    <div class="split-text" style="font-size:clamp(32px,3.8vw,54px);margin-bottom:56px">
+      <span class="base">Where I've shipped AI</span>
+      <span class="top-half">Where I've shipped AI</span>
+      <span class="bot-half">Where I've shipped AI</span>
+    </div>
+    <div class="exp-row rv">
+      <div>
+        <div class="exp-period">Mar 2024 — Present</div>
+        <div class="exp-co">IMARAT Group</div>
+      </div>
+      <div>
+        <div class="exp-role">AI Engineer</div>
+        <div class="exp-desc">Architected and led internal AI platforms HouseGen and UrbanGen for architectural and urban design automation. Designed scalable pipelines using GNNs, CNNs, and diffusion models integrated into production workflows. Built Dockerized microservices via FastAPI, backed by PostgreSQL databases. Explored MCP-inspired architectures for modular AI orchestration and agentic workflows. Deployed panorama stitching pipeline powering real estate listings.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">GNNs</span>
+          <span class="exp-tag">Diffusion Models</span>
+          <span class="exp-tag">FastAPI</span>
+          <span class="exp-tag">Docker</span>
+          <span class="exp-tag">PostgreSQL</span>
+          <span class="exp-tag">SAM</span>
+          <span class="exp-tag">ControlNet</span>
+          <span class="exp-tag">FLUX</span>
+          <span class="exp-tag">OpenCV</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-label">03 — Projects</div>
+    <div class="split-text" style="font-size:clamp(32px,3.8vw,54px);margin-bottom:56px">
+      <span class="base">Selected Works</span>
+      <span class="top-half">Selected Works</span>
+      <span class="bot-half">Selected Works</span>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card rv" onmousemove="cardGlow(event,this)">
+        <div class="proj-num">01 / 04</div><div class="proj-arrow">↗</div>
+        <div class="proj-name">HouseGen</div>
+        <div class="proj-desc">Dual-model architecture for AI-driven architectural floorplan generation. GNNs handle spatial graph generation while CNNs refine structural coherence. Exterior renders via custom-trained FLUX models with SAM-based interactive editing pipeline.</div>
+        <div class="proj-tech"><span class="tech-t">GNN</span><span class="tech-t">CNN</span><span class="tech-t">FLUX</span><span class="tech-t">SAM</span><span class="tech-t">ControlNet</span><span class="tech-t">PostgreSQL</span></div>
+      </div>
+      <div class="proj-card rv" onmousemove="cardGlow(event,this)">
+        <div class="proj-num">02 / 04</div><div class="proj-arrow">↗</div>
+        <div class="proj-name">UrbanGen</div>
+        <div class="proj-desc">Procedural 3D urban city generation platform using mathematical models and dynamic logic. Large-scale urban layouts with database-backed pipelines for city parameters and simulation outputs.</div>
+        <div class="proj-tech"><span class="tech-t">Generative AI</span><span class="tech-t">Procedural Gen</span><span class="tech-t">PostgreSQL</span><span class="tech-t">Python</span></div>
+      </div>
+      <div class="proj-card rv" onmousemove="cardGlow(event,this)">
+        <div class="proj-num">03 / 04</div><div class="proj-arrow">↗</div>
+        <div class="proj-name">Panorama Stitcher</div>
+        <div class="proj-desc">Production panorama stitching pipeline using SIFT + RANSAC for robust image alignment. Cylindrical projection and multi-band blending. Deployed as a Django microservice powering real-estate listings at scale.</div>
+        <div class="proj-tech"><span class="tech-t">OpenCV</span><span class="tech-t">SIFT</span><span class="tech-t">RANSAC</span><span class="tech-t">Django</span></div>
+      </div>
+      <div class="proj-card rv" onmousemove="cardGlow(event,this)">
+        <div class="proj-num">04 / 04</div><div class="proj-arrow">↗</div>
+        <div class="proj-name">Honey Pollen Classifier</div>
+        <div class="proj-desc">Real-time mobile AI classifier for honey pollen analysis. Trained on manually annotated datasets with on-device inference via TensorFlow Lite. React Native frontend with Flask API backend.</div>
+        <div class="proj-tech"><span class="tech-t">TF Lite</span><span class="tech-t">React Native</span><span class="tech-t">Flask</span><span class="tech-t">Mobile AI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-label">04 — Contact</div>
+    <div class="contact-grid rv">
+      <div>
+        <div class="contact-head">Let's build<br><em>something</em><br>remarkable.</div>
+        <p class="contact-sub">Open to AI engineering roles, research collaborations, and interesting problems at the frontier of computer vision and generative AI.</p>
+        <a href="mailto:abdullaharshad@example.com" class="btn-p">Send Email →</a>
+      </div>
+      <div class="clinks">
+        <a href="mailto:abdullaharshad@example.com" class="clink">
+          <div class="clink-icon">✉</div>
+          <div><div class="clink-lbl">Email</div><div class="clink-val">abdullaharshad.khan@gmail.com</div></div>
+        </a>
+        <a href="https://github.com/AAK-007" target="_blank" class="clink">
+          <div class="clink-icon">⌥</div>
+          <div><div class="clink-lbl">GitHub</div><div class="clink-val">github.com/AAK-007</div></div>
+        </a>
+        <a href="tel:+923329417903" class="clink">
+          <div class="clink-icon">◎</div>
+          <div><div class="clink-lbl">Phone</div><div class="clink-val">+92 332 941 7903</div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-i">
+    <div class="foot-c">© 2025 <span>Abdullah Arshad Khan</span></div>
+    <div class="foot-c">Lahore, Pakistan 🇵🇰</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ─────────────────────────────────────────────
+   CURSOR
+───────────────────────────────────────────── */
+const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,[onclick]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hover-big'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hover-big'));
+});
+
+/* ─────────────────────────────────────────────
+   SCROLL PROGRESS + NAV
+───────────────────────────────────────────── */
+window.addEventListener('scroll',()=>{
+  const p=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  document.getElementById('activity-bar').style.width=p+'%';
+  document.getElementById('navbar').classList.toggle('sc',window.scrollY>50);
+});
+
+/* ─────────────────────────────────────────────
+   BACKGROUND THREE.JS (particle field)
+───────────────────────────────────────────── */
+(()=>{
+  const c=document.getElementById('bg-c');
+  const r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  r.setSize(innerWidth,innerHeight);
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,1000);
+  cam.position.z=30;
+  const N=1400,pos=new Float32Array(N*3),sz=new Float32Array(N);
+  for(let i=0;i<N;i++){
+    const R=24+Math.random()*20,t=Math.random()*Math.PI*2,p=Math.acos(2*Math.random()-1);
+    pos[i*3]=R*Math.sin(p)*Math.cos(t);pos[i*3+1]=R*Math.sin(p)*Math.sin(t);pos[i*3+2]=R*Math.cos(p);
+    sz[i]=Math.random()*1.8+.4;
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  g.setAttribute('size',new THREE.BufferAttribute(sz,1));
+  const m=new THREE.ShaderMaterial({
+    uniforms:{uT:{value:0}},
+    vertexShader:`attribute float size;uniform float uT;varying float vA;void main(){vec3 p=position;p.z+=sin(p.x*.15+uT*.3)*.7+cos(p.y*.12+uT*.2)*.7;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float d=length(mv.xyz);vA=smoothstep(50.,12.,d)*.55;gl_PointSize=size*(160./d);}`,
+    fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,0.,d)*vA;gl_FragColor=vec4(.62,.5,1.,a);}`,
+    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending
+  });
+  const pts=new THREE.Points(g,m);sc.add(pts);
+  let t=0;(function anim(){requestAnimationFrame(anim);t+=.003;m.uniforms.uT.value=t;pts.rotation.y=t*.02;pts.rotation.x=t*.008;r.render(sc,cam)})();
+  window.addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight)});
+})();
+
+/* ─────────────────────────────────────────────
+   BRAIN VISUALIZATION — HERO (Three.js)
+───────────────────────────────────────────── */
+(()=>{
+  const wrap=document.getElementById('brain-hero-wrap');
+  const c=document.getElementById('brain-canvas');
+  const tooltip=document.getElementById('brain-tooltip');
+  const ttName=document.getElementById('tooltip-name');
+  const ttFunc=document.getElementById('tooltip-func');
+  let W=wrap.clientWidth,H=wrap.clientHeight;
+  const r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W,H);
+  const sc=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(45,W/H,.1,200);
+  cam.position.set(0,0,14);
+
+  // Brain regions data
+  const regions=[
+    {name:'PREFRONTAL CORTEX',func:'Reasoning — LLM / RAG / Agents',col:0x3de8ff,pos:[-1.8,2.2,.5],r:.7},
+    {name:'VISUAL CORTEX',func:'Perception — CV / YOLO / SAM',col:0x9d7fff,pos:[2.5,-1.2,-.4],r:.65},
+    {name:'MOTOR CORTEX',func:'Generation — FLUX / Diffusion',col:0xff6b9d,pos:[-2.2,-1.8,.2],r:.6},
+    {name:'HIPPOCAMPUS',func:'Memory — RAG / Vector DBs',col:0xc9a96e,pos:[.4,1.8,-1.2],r:.55},
+    {name:'CEREBELLUM',func:'Pipelines — Docker / FastAPI',col:0x7bff8f,pos:[2.8,1.6,.6],r:.6},
+    {name:"BROCA'S AREA",func:'Language — NLP / Transformers',col:0xff9f5e,pos:[-.8,-2.4,1.2],r:.5},
+    {name:'TEMPORAL LOBE',func:'Pattern Recognition — CNNs',col:0x5eb8ff,pos:[1.6,-2.8,.4],r:.55},
+    {name:'PARIETAL LOBE',func:'Spatial — GNNs / Graph Models',col:0xff5ee8,pos:[-3,0.4,-.6],r:.52},
+  ];
+
+  // Build brain mesh - organic blob via icosahedron
+  const brainGroup=new THREE.Group();
+  sc.add(brainGroup);
+
+  // Core brain blob
+  const brainGeo=new THREE.IcosahedronGeometry(3.2,5);
+  // Distort vertices for organic look
+  const posArr=brainGeo.attributes.position.array;
+  for(let i=0;i<posArr.length;i+=3){
+    const x=posArr[i],y=posArr[i+1],z=posArr[i+2];
+    const n=.38*(Math.sin(x*1.4+y*.9)*Math.cos(y*1.1+z*.7)+Math.sin(z*1.6+x*.8)*Math.cos(x*.9+y*1.2));
+    const len=Math.sqrt(x*x+y*y+z*z);
+    posArr[i]+=x/len*n;posArr[i+1]+=y/len*n;posArr[i+2]+=z/len*n;
+  }
+  brainGeo.attributes.position.needsUpdate=true;
+  brainGeo.computeVertexNormals();
+  const brainMat=new THREE.MeshBasicMaterial({color:0x9d7fff,wireframe:true,transparent:true,opacity:.055});
+  brainGroup.add(new THREE.Mesh(brainGeo,brainMat));
+
+  // Inner glow sphere
+  const glowGeo=new THREE.SphereGeometry(2.6,32,32);
+  const glowMat=new THREE.MeshBasicMaterial({color:0x9d7fff,transparent:true,opacity:.03});
+  brainGroup.add(new THREE.Mesh(glowGeo,glowMat));
+
+  // Hemisphere divide line
+  const pts2=[];
+  for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;pts2.push(new THREE.Vector3(Math.cos(a)*3.2,0,Math.sin(a)*3.2))}
+  const lineGeo=new THREE.BufferGeometry().setFromPoints(pts2);
+  const lineMat=new THREE.LineBasicMaterial({color:0x9d7fff,transparent:true,opacity:.1});
+  brainGroup.add(new THREE.Line(lineGeo,lineMat));
+
+  // Region nodes
+  const nodeMeshes=[];
+  const nodeGlows=[];
+  regions.forEach(reg=>{
+    const ng=new THREE.SphereGeometry(reg.r*.38,20,20);
+    const nm=new THREE.MeshBasicMaterial({color:reg.col,transparent:true,opacity:.95});
+    const node=new THREE.Mesh(ng,nm);
+    node.position.set(...reg.pos);
+    node.userData=reg;
+    brainGroup.add(node);
+    nodeMeshes.push(node);
+
+    // Glow ring
+    const gg=new THREE.SphereGeometry(reg.r*.65,20,20);
+    const gm=new THREE.MeshBasicMaterial({color:reg.col,transparent:true,opacity:.06});
+    const glow=new THREE.Mesh(gg,gm);
+    glow.position.set(...reg.pos);
+    brainGroup.add(glow);
+    nodeGlows.push(glow);
+
+    // Connections to nearest nodes
+    if(nodeMeshes.length>1){
+      const prev=nodeMeshes[nodeMeshes.length-2];
+      const cg=new THREE.BufferGeometry().setFromPoints([node.position,prev.position]);
+      const cm=new THREE.LineBasicMaterial({color:reg.col,transparent:true,opacity:.08});
+      brainGroup.add(new THREE.Line(cg,cm));
+    }
+  });
+
+  // Cross connections
+  [[0,3],[1,4],[2,5],[3,6],[0,7],[1,6],[4,7]].forEach(([a,b])=>{
+    const cg=new THREE.BufferGeometry().setFromPoints([nodeMeshes[a].position,nodeMeshes[b].position]);
+    const cm=new THREE.LineBasicMaterial({color:0x9d7fff,transparent:true,opacity:.05});
+    brainGroup.add(new THREE.Line(cg,cm));
+  });
+
+  // Signal particles travelling along connections
+  const signals=[];
+  [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[0,4],[1,5],[3,7]].forEach(([a,b])=>{
+    if(Math.random()>.3){
+      const sg=new THREE.SphereGeometry(.06,8,8);
+      const sm=new THREE.MeshBasicMaterial({color:regions[a].col,transparent:true,opacity:.9});
+      const smesh=new THREE.Mesh(sg,sm);
+      brainGroup.add(smesh);
+      signals.push({mesh:smesh,from:nodeMeshes[a].position.clone(),to:nodeMeshes[b].position.clone(),t:Math.random(),sp:.006+Math.random()*.009,col:regions[a].col});
+    }
+  });
+
+  // Raycaster for hover
+  const raycaster=new THREE.Raycaster();
+  const mouse=new THREE.Vector2();
+  let hoveredNode=null;
+  let hmx=0,hmy=0;
+
+  wrap.addEventListener('mousemove',e=>{
+    const rc=c.getBoundingClientRect();
+    mouse.x=((e.clientX-rc.left)/rc.width)*2-1;
+    mouse.y=-((e.clientY-rc.top)/rc.height)*2+1;
+    hmx=((e.clientX-rc.left)/rc.width-.5)*2;
+    hmy=-((e.clientY-rc.top)/rc.height-.5)*2;
+
+    raycaster.setFromCamera(mouse,cam);
+    const hits=raycaster.intersectObjects(nodeMeshes);
+    if(hits.length>0){
+      const reg=hits[0].object.userData;
+      ttName.textContent=reg.name;
+      ttFunc.textContent=reg.func;
+      const px=e.clientX-rc.left+16,py=e.clientY-rc.top-40;
+      tooltip.style.left=px+'px';tooltip.style.top=py+'px';tooltip.style.opacity='1';
+      hoveredNode=hits[0].object;
+      document.body.classList.add('hover-big');
+    } else {
+      tooltip.style.opacity='0';
+      hoveredNode=null;
+      document.body.classList.remove('hover-big');
+    }
+  });
+  wrap.addEventListener('mouseleave',()=>{tooltip.style.opacity='0';hoveredNode=null;});
+
+  let t=0;
+  (function anim(){
+    requestAnimationFrame(anim);
+    t+=.008;
+    cam.position.x+=(hmx*1.5-cam.position.x)*.04;
+    cam.position.y+=(hmy*.8-cam.position.y)*.04;
+    cam.lookAt(0,0,0);
+
+    brainGroup.rotation.y=t*.06+Math.sin(t*.1)*.08;
+    brainGroup.rotation.x=Math.sin(t*.07)*.04;
+
+    // Pulse nodes
+    nodeMeshes.forEach((node,i)=>{
+      const s=1+.18*Math.sin(t*1.8+i*.85);
+      node.scale.setScalar(node===hoveredNode?1.7:s);
+      nodeGlows[i].scale.setScalar(node===hoveredNode?2.2:1+.1*Math.sin(t*1.2+i));
+      nodeGlows[i].material.opacity=node===hoveredNode?.18:.06;
+    });
+
+    // Animate signals
+    signals.forEach(s=>{
+      s.t+=s.sp;if(s.t>1)s.t=0;
+      s.mesh.position.lerpVectors(s.from,s.to,s.t);
+      s.mesh.material.opacity=Math.sin(s.t*Math.PI)*.9;
+    });
+
+    r.render(sc,cam);
+  })();
+
+  window.addEventListener('resize',()=>{
+    W=wrap.clientWidth;H=wrap.clientHeight;
+    cam.aspect=W/H;cam.updateProjectionMatrix();r.setSize(W,H);
+  });
+})();
+
+/* ─────────────────────────────────────────────
+   BRAIN SECTION CANVAS (second brain — 2D canvas)
+───────────────────────────────────────────── */
+(()=>{
+  const canvas=document.getElementById('brain-section-canvas');
+  let W=canvas.clientWidth,H=canvas.clientHeight;
+  canvas.width=W;canvas.height=H;
+  const ctx=canvas.getContext('2d');
+
+  const cx=W*.5,cy=H*.5;
+  const regions=[
+    {name:'Prefrontal',x:cx-.05*W,y:cy-.32*H,r:48,col:'#3de8ff',active:false},
+    {name:'Visual Cortex',x:cx+.28*W,y:cy+.08*H,r:42,col:'#9d7fff',active:false},
+    {name:'Motor',x:cx-.28*W,y:cy+.1*H,r:38,col:'#ff6b9d',active:false},
+    {name:'Hippocampus',x:cx+.06*W,y:cy+.28*H,r:35,col:'#c9a96e',active:false},
+    {name:'Cerebellum',x:cx+.22*W,y:cy-.22*H,r:36,col:'#7bff8f',active:false},
+    {name:"Broca's",x:cx-.22*W,y:cy-.14*H,r:30,col:'#ff9f5e',active:false},
+    {name:'Temporal',x:cx+.12*W,y:cy-.1*H,r:32,col:'#5eb8ff',active:false},
+    {name:'Parietal',x:cx-.32*W,y:cy-.18*H,r:34,col:'#ff5ee8',active:false},
+  ];
+
+  let activeRegion=-1;
+  let particles=[];
+  let t=0;
+
+  // Signals
+  const conns=[[0,1],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[0,6],[1,5],[2,7],[3,4],[6,7]];
+  const sigs=conns.map(([a,b])=>({a,b,t:Math.random(),sp:.004+Math.random()*.006}));
+
+  function drawBrain(){
+    ctx.clearRect(0,0,W,H);
+
+    // Draw outline of brain shape
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.beginPath();
+    for(let i=0;i<=120;i++){
+      const ang=i/120*Math.PI*2;
+      const rx=W*.36*(1+.08*Math.sin(ang*3+t*.4)+.05*Math.cos(ang*5+t*.3));
+      const ry=H*.38*(1+.06*Math.cos(ang*4+t*.35)+.04*Math.sin(ang*6+t*.25));
+      const px=Math.cos(ang)*rx,py=Math.sin(ang)*ry*.72;
+      i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
+    }
+    ctx.closePath();
+    ctx.strokeStyle='rgba(157,127,255,0.07)';ctx.lineWidth=1;ctx.stroke();
+
+    // Hemisphere line
+    ctx.beginPath();
+    ctx.moveTo(-W*.33,0);ctx.lineTo(W*.33,0);
+    ctx.strokeStyle='rgba(157,127,255,0.06)';ctx.lineWidth=1;ctx.stroke();
+
+    // Wrinkle lines (gyri)
+    for(let wi=0;wi<8;wi++){
+      ctx.beginPath();
+      const wt=t*.2+wi*.9;
+      const wx=-W*.28+wi*W*.08;
+      ctx.moveTo(wx,-H*.25);
+      ctx.bezierCurveTo(
+        wx+W*.04*Math.sin(wt),-H*.12,
+        wx-W*.04*Math.cos(wt+1),H*.06,
+        wx+W*.03*Math.sin(wt+.5),H*.2
+      );
+      ctx.strokeStyle='rgba(157,127,255,0.04)';ctx.lineWidth=1.2;ctx.stroke();
+    }
+    ctx.restore();
+
+    // Draw connections
+    conns.forEach(([a,b])=>{
+      const ra=regions[a],rb=regions[b];
+      const isActive=activeRegion===a||activeRegion===b;
+      ctx.beginPath();
+      ctx.moveTo(ra.x,ra.y);
+      const mx2=(ra.x+rb.x)/2+(Math.random()-.5)*20;
+      const my2=(ra.y+rb.y)/2+(Math.random()-.5)*20;
+      ctx.quadraticCurveTo(mx2,my2,rb.x,rb.y);
+      ctx.strokeStyle=isActive?`rgba(157,127,255,0.22)`:'rgba(157,127,255,0.04)';
+      ctx.lineWidth=isActive?1.2:.7;ctx.stroke();
+    });
+
+    // Draw signals
+    sigs.forEach(s=>{
+      s.t+=s.sp;if(s.t>1)s.t=0;
+      const ra=regions[s.a],rb=regions[s.b];
+      const px=ra.x+(rb.x-ra.x)*s.t;
+      const py=ra.y+(rb.y-ra.y)*s.t;
+      const alpha=Math.sin(s.t*Math.PI)*.8;
+      const isActive2=activeRegion===s.a||activeRegion===s.b;
+      const col=isActive2?regions[s.a].col:'#9d7fff';
+      ctx.beginPath();ctx.arc(px,py,isActive2?3:2,0,Math.PI*2);
+      ctx.fillStyle=col.replace(')',`,${alpha})`).replace('rgb','rgba').replace('#','rgba(').replace(/^rgba\(([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2}),/i,(m,r2,g2,b2)=>`rgba(${parseInt(r2,16)},${parseInt(g2,16)},${parseInt(b2,16)},`);
+      // Simplified color handling
+      ctx.globalAlpha=alpha;
+      ctx.fillStyle=isActive2?regions[s.a].col:'#9d7fff';
+      ctx.fill();
+      ctx.globalAlpha=1;
+    });
+
+    // Draw region nodes
+    regions.forEach((reg,i)=>{
+      const isActive3=activeRegion===i;
+      const pulse=1+.15*Math.sin(t*2+i*.7);
+      const radius=isActive3?reg.r*1.4:reg.r*pulse*.6;
+
+      // Outer glow
+      const grad=ctx.createRadialGradient(reg.x,reg.y,0,reg.x,reg.y,radius*2);
+      grad.addColorStop(0,reg.col+(isActive3?'44':'18'));
+      grad.addColorStop(1,reg.col+'00');
+      ctx.beginPath();ctx.arc(reg.x,reg.y,radius*2,0,Math.PI*2);
+      ctx.fillStyle=grad;ctx.fill();
+
+      // Node circle
+      ctx.beginPath();ctx.arc(reg.x,reg.y,radius,0,Math.PI*2);
+      ctx.strokeStyle=reg.col+(isActive3?'dd':'66');
+      ctx.lineWidth=isActive3?2:1;ctx.stroke();
+      ctx.fillStyle=reg.col+(isActive3?'33':'14');ctx.fill();
+
+      // Center dot
+      ctx.beginPath();ctx.arc(reg.x,reg.y,isActive3?5:3,0,Math.PI*2);
+      ctx.fillStyle=reg.col;ctx.fill();
+
+      // Label
+      ctx.font=`${isActive3?'11':'9'}px 'Geist Mono', monospace`;
+      ctx.fillStyle=isActive3?reg.col:'rgba(255,255,255,0.3)';
+      ctx.textAlign='center';
+      ctx.fillText(reg.name.toUpperCase(),reg.x,reg.y+radius+16);
+    });
+
+    t+=.016;
+    requestAnimationFrame(drawBrain);
+  }
+  drawBrain();
+
+  // Make brain-section canvas interactive
+  canvas.addEventListener('click',e=>{
+    const rc=canvas.getBoundingClientRect();
+    const mx3=e.clientX-rc.left,my3=e.clientY-rc.top;
+    let hit=-1;
+    regions.forEach((reg,i)=>{
+      const d=Math.hypot(mx3-reg.x,my3-reg.y);
+      if(d<reg.r+12)hit=i;
+    });
+    activeRegion=hit===activeRegion?-1:hit;
+    // Sync with sidebar
+    document.querySelectorAll('.brain-region-item').forEach((item,i)=>{
+      item.style.borderColor=i===activeRegion?'rgba(157,127,255,0.4)':'';
+      item.style.background=i===activeRegion?'rgba(157,127,255,0.06)':'';
+    });
+  });
+
+  canvas.addEventListener('mousemove',e=>{
+    const rc=canvas.getBoundingClientRect();
+    const mx3=e.clientX-rc.left,my3=e.clientY-rc.top;
+    let found=false;
+    regions.forEach(reg=>{if(Math.hypot(mx3-reg.x,my3-reg.y)<reg.r+12)found=true});
+    canvas.style.cursor=found?'pointer':'default';
+  });
+
+  window.activateBrainRegion=function(idx){
+    activeRegion=activeRegion===idx?-1:idx;
+    document.querySelectorAll('.brain-region-item').forEach((item,i)=>{
+      item.style.borderColor=i===activeRegion?'rgba(157,127,255,0.4)':'';
+      item.style.background=i===activeRegion?'rgba(157,127,255,0.06)':'';
+    });
+  };
+
+  window.addEventListener('resize',()=>{
+    W=canvas.clientWidth;H=canvas.clientHeight;
+    canvas.width=W;canvas.height=H;
+  });
+})();
+
+/* ─────────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────────── */
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+/* ─────────────────────────────────────────────
+   COUNTERS
+───────────────────────────────────────────── */
+const cobs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,tgt=+el.dataset.t,dur=1200,start=performance.now();
+  (function u(now){const p=Math.min((now-start)/dur,1),ease=1-Math.pow(1-p,3);el.textContent=Math.round(ease*tgt);if(p<1)requestAnimationFrame(u)})(start);
+  cobs.unobserve(el);
+}),{threshold:.5});
+document.querySelectorAll('.cnt').forEach(el=>cobs.observe(el));
+
+/* ─────────────────────────────────────────────
+   CARD GLOW
+───────────────────────────────────────────── */
+function cardGlow(e,card){
+  const rc=card.getBoundingClientRect();
+  card.style.setProperty('--mx',((e.clientX-rc.left)/rc.width*100).toFixed(1)+'%');
+  card.style.setProperty('--my',((e.clientY-rc.top)/rc.height*100).toFixed(1)+'%');
+}
+
+/* ─────────────────────────────────────────────
+   TYPED ROLE
+───────────────────────────────────────────── */
+const roles=['AI Engineer','Computer Vision Expert','Generative AI Builder','ML Systems Architect'];
+let ri=0,ci=0,del=false;
+const typedEl=document.getElementById('typed-role');
+function typeStep(){
+  const word=roles[ri];
+  if(!del){typedEl.textContent=word.slice(0,++ci);if(ci===word.length){del=true;setTimeout(typeStep,2000);return}}
+  else{typedEl.textContent=word.slice(0,--ci);if(ci===0){del=false;ri=(ri+1)%roles.length;setTimeout(typeStep,300);return}}
+  setTimeout(typeStep,del?50:80);
+}
+typeStep();
+
+/* ─────────────────────────────────────────────
+   ARIA ROBOT
+───────────────────────────────────────────── */
+const bubble=document.getElementById('robot-bubble');
+const bubText=document.getElementById('bubble-text');
+let bubOpen=false,msgIdx=0;
+const msgs=[
+  {t:"Hello! I'm ARIA. Click the brain regions — they're interactive 🧠"},
+  {t:"Abdullah built HouseGen — an AI that generates full architectural plans using GNNs + diffusion models 🏠"},
+  {t:"UrbanGen generates entire 3D cities procedurally. Seriously impressive. 🌆"},
+  {t:"Abdullah has been shipping production AI since March 2024 at IMARAT Group 🚀"},
+  {t:"His Panorama Stitcher is deployed for real estate listings. Real-world impact! 📸"},
+  {t:"Stack: PyTorch, FLUX, SAM, ControlNet, FastAPI, Docker, PostgreSQL, React Native 💪"},
+  {t:"Want to collaborate? Scroll to the contact section 📬"},
+  {t:"CV + Generative AI + Agentic Workflows. Building the intelligent future 🧬"},
+];
+setTimeout(()=>{bubble.classList.add('show');bubOpen=true},2500);
+
+function robotClick(){
+  if(!bubOpen){bubble.classList.add('show');bubOpen=true}
+  msgIdx=(msgIdx+1)%msgs.length;
+  bubText.style.opacity=0;
+  setTimeout(()=>{bubText.textContent=msgs[msgIdx].t;bubText.style.opacity=1},200);
+  const mb=document.getElementById('mouth-bar');
+  let w=8,growing=true;
+  const ma=setInterval(()=>{
+    if(growing){w+=3;if(w>=22)growing=false}
+    else{w-=3;if(w<=8){clearInterval(ma);mb.setAttribute('width','8')}}
+    mb.setAttribute('width',w);
+  },80);
+}
+setInterval(()=>{
+  if(bubOpen){msgIdx=(msgIdx+1)%msgs.length;bubText.style.opacity=0;setTimeout(()=>{bubText.textContent=msgs[msgIdx].t;bubText.style.opacity=1},200)}
+},7000);
+document.addEventListener('mousemove',e=>{
+  const robotEl=document.getElementById('robot');
+  const rc=robotEl.getBoundingClientRect();
+  const cx2=rc.left+rc.width/2,cy2=rc.top+rc.height/2;
+  const dx=e.clientX-cx2,dy=e.clientY-cy2;
+  const angle=Math.atan2(dy,dx),dist=Math.min(Math.sqrt(dx*dx+dy*dy),300),int2=dist/300;
+  const ox=Math.cos(angle)*int2*1.5,oy=Math.sin(angle)*int2*1.5;
+  document.getElementById('robot-eye-l').setAttribute('transform',`translate(${ox.toFixed(1)},${oy.toFixed(1)})`);
+  document.getElementById('robot-eye-r').setAttribute('transform',`translate(${ox.toFixed(1)},${oy.toFixed(1)})`);
+});
+</script>
+</body>
+</html>
